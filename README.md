@@ -77,6 +77,9 @@ work on refresh.
 
 ## Deployment
 
+**Live production URL:** https://coeldms.vercel.app
+**GitHub repository:** https://github.com/pronehacker99/coeldms
+
 **Vercel (production URL for the defense):**
 
 1. Push this repository to GitHub.
@@ -85,6 +88,7 @@ work on refresh.
 3. `vercel.json` already contains the SPA rewrite (`/(.*) → /index.html`) so client-side routes
    resolve on direct load and refresh.
 4. Every push to `main` redeploys automatically; the deployment URL goes in the defense submission.
+   Pull requests receive a Vercel preview URL comment next to the CI check.
 
 **CI/CD (GitHub Actions):** `.github/workflows/ci.yml` runs on push/PR to `main`:
 checkout → Node 22 (npm cache) → `npm ci` → lint (`--if-present`) → `npm test` → `npm run build`.
